@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cybertec Informática | Campo Mourão</title>
+<meta name="description" content="Compre seu notebook, peça um orçamento ou fale com a Cybertec Informática, em Campo Mourão, PR.">
+<meta name="theme-color" content="#101d38">
+<meta property="og:title" content="Cybertec Informática">
+<meta property="og:description" content="Compre seu notebook, peça um orçamento ou fale com a gente. Campo Mourão, PR.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<link rel="preload" href="assets/saira.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face {
+  font-family: Saira;
+  src: url(assets/saira.woff2) format("woff2");
+  font-weight: 400 700;
+  font-stretch: 100% 125%;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --fundo: #101d38;
+  --superficie: #1b2b4d;
+  --superficie-alta: #24375f;
+  --borda: #ffffff1c;
+  --texto: #f1f4fb;
+  --texto-suave: #aebad3;
+  --vermelho: #c23b3e;
+  --vermelho-escuro: #9c2b30;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+h1, h2, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+a { color: inherit; }
+button, input, textarea { font: inherit; color: inherit; }
+svg { display: block; flex: none; }
+
+html { background: var(--fundo); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  color: var(--texto);
+  font: 400 1rem/1.4 Saira, system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+:focus-visible { outline: 3px solid #9db8ff; outline-offset: 3px; }
+
+/* Brilho de fundo, bem suave */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -20vmax;
+  z-index: -1;
+  background:
+    radial-gradient(40vmax 34vmax at 25% 22%, #2b4a8a70, transparent 70%),
+    radial-gradient(38vmax 34vmax at 80% 78%, #6a2a4a45, transparent 70%);
+  animation: flutuar 18s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+@keyframes flutuar { to { transform: translate3d(5vmax, 4vmax, 0); } }
+
+.pagina {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 440px;
+  min-height: 100svh;
+  margin-inline: auto;
+  padding: calc(28px + env(safe-area-inset-top)) 20px calc(16px + env(safe-area-inset-bottom));
+}
+.topo { text-align: center; }
+.logo { display: block; width: min(68%, 260px); height: auto; margin-inline: auto; }
+.topo h1 { text-wrap: balance; margin-top: 14px; font-size: 1rem; font-weight: 400; color: var(--texto-suave); }
+
+.links { display: grid; gap: 12px; margin-top: 26px; }
+.links li { animation: entrar .5s cubic-bezier(.2, .8, .2, 1) backwards; }
+.links li:nth-child(1) { animation-delay: .05s; }
+.links li:nth-child(2) { animation-delay: .11s; }
+.links li:nth-child(3) { animation-delay: .17s; }
+.links li:nth-child(4) { animation-delay: .23s; }
+.links li:nth-child(5) { animation-delay: .29s; }
+.links li:nth-child(6) { animation-delay: .35s; }
+@keyframes entrar { from { opacity: 0; transform: translateY(16px) scale(.97); } }
+
+.link {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 70px;
+  padding: 12px 14px;
+  border: 1px solid var(--borda);
+  border-radius: 20px;
+  background: linear-gradient(160deg, var(--superficie-alta), var(--superficie));
+  box-shadow: 0 8px 22px -12px #000a, inset 0 1px 0 #ffffff14;
+  text-decoration: none;
+  transition: transform .18s cubic-bezier(.2, .8, .2, 1), border-color .18s, box-shadow .18s;
+}
+.link:active { transform: scale(.97); border-color: #ffffff55; }
+.icone {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: #ffffff12;
+  color: #a9c1ff;
+}
+.texto { flex: 1; min-width: 0; }
+.texto strong { display: block; font-size: 1.08rem; font-weight: 600; font-stretch: 108%; line-height: 1.2; }
+.texto span { display: block; margin-top: 2px; color: var(--texto-suave); font-size: .86rem; line-height: 1.25; }
+.seta { color: var(--texto-suave); transition: transform .18s; }
+.link:active .seta { transform: translateX(4px); }
+.whatsapp .icone { background: #25d36622; color: #55e68f; }
+
+/* Botão principal */
+.destaque {
+  border-color: #ffffff38;
+  background: linear-gradient(135deg, var(--vermelho), var(--vermelho-escuro));
+  animation: pulsar 3.6s ease-in-out 1.2s infinite;
+}
+.destaque .icone { background: #ffffff24; color: #fff; }
+.destaque .texto span, .destaque .seta { color: #ffe9ea; }
+.destaque::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(105deg, transparent 35%, #ffffff45 50%, transparent 65%);
+  transform: translateX(-100%);
+  animation: brilho 3.6s ease-in-out 1.2s infinite;
+}
+@keyframes brilho { 0% { transform: translateX(-100%); } 40%, 100% { transform: translateX(100%); } }
+@keyframes pulsar {
+  0%, 100% { box-shadow: 0 8px 22px -12px #000a, 0 0 0 0 #c23b3e00; }
+  40% { box-shadow: 0 10px 34px -8px #c23b3ecc, 0 0 0 0 #c23b3e00; }
+}
+
+/* Onda que sai do ponto do toque */
+.onda {
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  background: #ffffff38;
+  transform: scale(0);
+  animation: onda .55s ease-out forwards;
+  pointer-events: none;
+}
+@keyframes onda { to { transform: scale(1); opacity: 0; } }
+
+.rodape {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 22px;
+  margin-top: 18px;
+  color: var(--texto-suave);
+  font-size: .9rem;
+}
+.rodape a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+
+/* Perguntas */
+dialog {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--fundo);
+  color: var(--texto);
+}
+dialog[open] { display: flex; flex-direction: column; animation: subir .25s ease-out; }
+@keyframes subir { from { opacity: 0; transform: translateY(24px); } }
+dialog:modal { overscroll-behavior: contain; }
+dialog::backdrop { background: #050a16cc; overflow: hidden; overscroll-behavior: contain; }
+.q-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(6px + env(safe-area-inset-top)) 8px 6px;
+}
+.q-topo p { color: var(--texto-suave); font-variant-numeric: tabular-nums; }
+.q-icone {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.q-icone[hidden] { display: grid; visibility: hidden; }
+.q-progresso { height: 4px; background: var(--superficie); }
+.q-progresso div {
+  height: 100%;
+  background: linear-gradient(90deg, #5b83e8, #e04a4d);
+  transform-origin: left;
+  transition: transform .3s cubic-bezier(.2, .7, .2, 1);
+}
+.q-corpo {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 24px 20px calc(28px + env(safe-area-inset-bottom));
+}
+.q-corpo h1 { font-size: 1.45rem; font-weight: 600; font-stretch: 112%; line-height: 1.2; text-wrap: balance; }
+.q-corpo h1:focus { outline: none; }
+.opcoes { display: grid; gap: 10px; margin-top: 20px; }
+.opcoes li { animation: entrar .35s cubic-bezier(.2, .8, .2, 1) backwards; }
+.opcoes li:nth-child(2) { animation-delay: .04s; }
+.opcoes li:nth-child(3) { animation-delay: .08s; }
+.opcoes li:nth-child(4) { animation-delay: .12s; }
+.opcoes li:nth-child(5) { animation-delay: .16s; }
+.opcoes li:nth-child(n+6) { animation-delay: .2s; }
+.opcao {
+  display: block;
+  width: 100%;
+  min-height: 60px;
+  padding: 10px 18px;
+  border: 1px solid var(--borda);
+  border-radius: 18px;
+  background: var(--superficie);
+  text-align: left;
+  line-height: 1.3;
+  cursor: pointer;
+  transition: transform .15s, border-color .15s, background-color .15s;
+}
+.opcao strong { display: block; font-size: 1.05rem; font-weight: 600; }
+.opcao span { color: var(--texto-suave); font-size: .9rem; }
+.opcao:active { transform: scale(.97); }
+.opcao:active, .opcao[aria-pressed="true"] { border-color: #7fa0f5; background: var(--superficie-alta); }
+.campo { display: block; margin-top: 18px; font-weight: 600; }
+.campo input, .campo textarea {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  margin-top: 6px;
+  padding: 12px 14px;
+  border: 1px solid #5d6f99;
+  border-radius: 14px;
+  background: var(--superficie);
+  font-weight: 400;
+}
+.campo textarea { min-height: 88px; resize: none; }
+.campo :focus { outline: 0; border-color: #9db8ff; box-shadow: 0 0 0 3px #9db8ff33; }
+.previa { margin-top: 22px; padding: 14px 16px; border-radius: 16px; background: #ffffff0a; font-size: .92rem; }
+.previa h2 { font-size: 1rem; font-weight: 600; }
+.previa p { margin-top: 6px; color: var(--texto-suave); white-space: pre-line; overflow-wrap: anywhere; }
+.botao {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 56px;
+  margin-top: 20px;
+  padding: 12px 20px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, var(--vermelho), var(--vermelho-escuro));
+  font-size: 1.05rem;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  transition: transform .15s;
+}
+.botao:active { transform: scale(.97); }
+
+@media (hover: hover) {
+  .link:hover { transform: translateY(-3px); border-color: #ffffff55; box-shadow: 0 16px 30px -14px #000c, inset 0 1px 0 #ffffff14; }
+  .link:hover .seta { transform: translateX(4px); }
+  .rodape a:hover { color: var(--texto); text-decoration: underline; }
+  .opcao:hover { border-color: #7fa0f5; }
+}
+@media (min-width: 600px) {
+  dialog { width: 460px; height: min(760px, 90dvh); margin: auto; border-radius: 24px; border: 1px solid var(--borda); }
+}
+@media (max-width: 350px) {
+  .pagina { padding-inline: 14px; }
+  .link { gap: 10px; padding-inline: 10px; }
+  .icone { width: 38px; height: 38px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body::before, .links li, .opcoes li, .destaque, .destaque::after, dialog[open] { animation: none; }
+  .onda { display: none; }
+  .link, .opcao, .botao, .seta, .q-progresso div { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="i-seta" fill="none" stroke="currentColor" stroke-width="2.4" d="M9 5l7 7-7 7"/>
+    <g id="i-note" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5h14v11H5zM2 19.5h20"/></g>
+    <g id="i-chave" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 7.2a5 5 0 0 1-6.7 5.6L6.6 19.500a2.200 2.200 0 0 1-3.100-3.100L10.200 9.700A5 5 0 0 1 15.800 3l-2.900 2.900 1.200 3 3 1.200z" stroke-linejoin="round"/></g>
+    <g id="i-caixa" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l8.500 4.500v9L12 21l-8.500-4.500v-9zM3.500 7.500L12 12l8.500-4.500M12 12v9M7.700 5.300l8.500 4.500"/></g>
+    <g id="i-loja" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 4h16l1.500 6h-19zM4.500 10v10h15V10M9 20v-6h6v6"/></g>
+    <g id="i-conversa" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 21l1.500-4.700A8.800 8.800 0 1 1 8 19.700zM8.500 10.500h7M8.500 14h4.500"/></g>
+    <g id="i-pino" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21.500S5 15 5 9.500a7 7 0 0 1 14 0C19 15 12 21.500 12 21.500z" stroke-linejoin="round"/><circle cx="12" cy="9.500" r="2.300"/></g>
+  </defs>
+</svg>
+
+<div class="pagina">
+  <header class="topo">
+    <img class="logo" src="assets/logo-claro.webp" width="660" height="210" alt="Cybertec, soluções em informática" fetchpriority="high">
+    <h1>Loja e assistência técnica em Campo Mourão</h1>
+  </header>
+
+  <main>
+    <ul class="links">
+      <li><a class="link destaque" data-fluxo="comprar" href="https://wa.me/5544999688228?text=Ol%C3%A1!%20Vim%20pelo%20Instagram%20e%20quero%20comprar%20um%20notebook.">
+        <span class="icone"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-note"/></svg></span>
+        <span class="texto"><strong>Quero um notebook</strong><span>Responda 5 perguntas</span></span>
+        <svg class="seta" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-seta"/></svg>
+      </a></li>
+      <li><a class="link" data-fluxo="orcamento" href="https://wa.me/5544999688228?text=Ol%C3%A1!%20Vim%20pelo%20Instagram%20e%20quero%20um%20or%C3%A7amento.">
+        <span class="icone"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chave"/></svg></span>
+        <span class="texto"><strong>Quero um orçamento</strong><span>Conserto de PC e impressora</span></span>
+        <svg class="seta" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-seta"/></svg>
+      </a></li>
+      <li><a class="link" data-fluxo="envio" href="https://wa.me/5544999688228?text=Ol%C3%A1!%20Vim%20pelo%20Instagram%20e%20quero%20enviar%20meu%20equipamento%20para%20conserto.">
+        <span class="icone"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-caixa"/></svg></span>
+        <span class="texto"><strong>Conserto à distância</strong><span>Envie seu note para a gente</span></span>
+        <svg class="seta" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-seta"/></svg>
+      </a></li>
+      <li><a class="link" href="https://cybertecinformatica.com.br/produtos">
+        <span class="icone"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-loja"/></svg></span>
+        <span class="texto"><strong>Ver notebooks no site</strong><span>Peças e acessórios também</span></span>
+        <svg class="seta" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-seta"/></svg>
+      </a></li>
+      <li><a class="link whatsapp" href="https://wa.me/5544999688228?text=Ol%C3%A1!%20Vim%20pelo%20Instagram%20e%20gostaria%20de%20ajuda.">
+        <span class="icone"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-conversa"/></svg></span>
+        <span class="texto"><strong>Falar no WhatsApp</strong><span>(44) 99968-8228</span></span>
+        <svg class="seta" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-seta"/></svg>
+      </a></li>
+      <li><a class="link" href="https://maps.app.goo.gl/QbgGQnnLqsguCHd56">
+        <span class="icone"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pino"/></svg></span>
+        <span class="texto"><strong>Como chegar</strong><span>Rua Araruna, 873-B, Centro</span></span>
+        <svg class="seta" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-seta"/></svg>
+      </a></li>
+    </ul>
+  </main>
+
+  <footer class="rodape">
+    <a href="https://www.instagram.com/cybertec.informatica/">Instagram</a>
+    <a href="https://www.facebook.com/CYBERTECINFORMATICA/">Facebook</a>
+    <a href="https://lista.mercadolivre.com.br/_CustoFrete_Gratis_CustId_185272481_NoIndex_True?item_id=MLB4480354447&amp;category_id=MLB3843&amp;seller_id=185272481&amp;client=recoview-selleritems&amp;recos_listing=true">Mercado Livre</a>
+  </footer>
+</div>
+
+<dialog id="quiz" aria-labelledby="q-titulo">
+  <div class="q-topo">
+    <button type="button" class="q-icone" id="q-voltar" aria-label="Voltar para a pergunta anterior">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg>
+    </button>
+    <p id="q-passo"></p>
+    <button type="button" class="q-icone" id="q-fechar" aria-label="Fechar">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+    </button>
+  </div>
+  <div class="q-progresso" aria-hidden="true"><div id="q-barra"></div></div>
+  <div class="q-corpo" id="q-corpo"></div>
+</dialog>
+
+<script>
+/* ===== PARA EDITAR: número do WhatsApp e perguntas ===== */
+const WHATSAPP = '5544999688228';
+
+const PROBLEMAS = [
+  ['Não liga', 'Ou liga e não aparece imagem'],
+  ['Lento ou travando'],
+  ['Problema na tela', 'Trincada, manchada ou piscando'],
+  ['Esquenta e desliga'],
+  ['Bateria ou carregador', 'Não carrega ou a carga não dura'],
+  ['Outro problema', 'Você descreve no final'],
+];
+const ehMicro = r => !['Impressora', 'Rede ou internet'].includes(r.equipamento);
+
+// Cada pergunta: chave, texto, rótulo na mensagem, opções e, se precisar, "quando" ela aparece.
+const FLUXOS = {
+  comprar: {
+    abertura: 'Olá! Vim pelo Instagram e quero comprar um notebook.',
+    final: 'Pronto! Agora é só enviar',
+    detalhe: 'Quer contar mais alguma coisa? (opcional)',
+    botao: 'Receber indicação no WhatsApp',
+    passos: [
+      { chave: 'uso', texto: 'Para que você vai usar o notebook?', rotulo: 'Uso', opcoes: [
+        ['Trabalho', 'Planilhas, e-mail, reuniões'], ['Estudo', 'Faculdade, cursos e pesquisas'],
+        ['Uso pessoal', 'Vídeos, redes sociais e navegação'], ['Uso pesado', 'Jogos, edição de vídeo, design']] },
+      { chave: 'quando', texto: 'Quando você quer comprar?', rotulo: 'Quando', opcoes: [
+        ['Agora'], ['Ainda este mês'], ['Só estou pesquisando']] },
+      { chave: 'valor', texto: 'Quanto você quer gastar?', rotulo: 'Valor', opcoes: [
+        ['Até R$ 2.000'], ['R$ 2.000 a R$ 3.000'], ['R$ 3.000 a R$ 4.000'], ['Acima de R$ 4.000'], ['Ainda não sei']] },
+      { chave: 'modelo', texto: 'Que tipo de notebook você prefere?', rotulo: 'Preferência', opcoes: [
+        ['Tela maior', '15 polegadas ou mais'], ['Leve e compacto', '13 ou 14 polegadas'],
+        ['Uma marca específica', 'Você diz qual no final'], ['Quero a indicação de vocês']] },
+      { chave: 'prioridade', texto: 'O que é mais importante para você?', rotulo: 'Mais importante', opcoes: [
+        ['Preço'], ['Garantia'], ['Desempenho'], ['Já vir pronto para usar']] },
+    ],
+  },
+  orcamento: {
+    abertura: 'Olá! Vim pelo Instagram e quero um orçamento.',
+    final: 'Pronto! Agora é só enviar',
+    detalhe: 'Descreva o que está acontecendo (opcional)',
+    botao: 'Pedir orçamento no WhatsApp',
+    passos: [
+      { chave: 'equipamento', texto: 'Qual é o equipamento?', rotulo: 'Equipamento', opcoes: [
+        ['Notebook'], ['Computador de mesa'], ['All-in-one', 'Monitor e computador em uma peça só'],
+        ['Impressora'], ['Rede ou internet']] },
+      { chave: 'servico', texto: 'Do que você precisa?', rotulo: 'Serviço', quando: ehMicro, opcoes: r => [
+        ['Conserto', 'Está com defeito, travando ou não liga'],
+        ['Deixar mais rápido', 'Troca por SSD ou mais memória'],
+        ['Formatação ou limpeza'],
+        ...(r.equipamento === 'Notebook' ? [['Carcaça ou dobradiça', 'Tampa solta, trincada ou quebrada']] : []),
+        ...(r.equipamento === 'Computador de mesa' ? [['Montar um computador']] : []),
+        ['Não sei ainda', 'Quero que vocês avaliem']] },
+      { chave: 'problema', texto: 'Qual é o problema?', rotulo: 'Problema',
+        quando: r => ehMicro(r) && r.servico === 'Conserto', opcoes: PROBLEMAS },
+      { chave: 'impressora', texto: 'O que a impressora precisa?', rotulo: 'Problema',
+        quando: r => r.equipamento === 'Impressora', opcoes: [
+        ['Recarga de tinta ou toner'], ['Não imprime'], ['Imprime com falhas ou manchas'], ['Papel atolando'], ['Outro problema', 'Você descreve no final']] },
+      { chave: 'rede', texto: 'O que a sua rede precisa?', rotulo: 'Problema',
+        quando: r => r.equipamento === 'Rede ou internet', opcoes: [
+        ['Instalar uma rede nova'], ['Wi-Fi fraco'], ['Conexão caindo'], ['Outro problema', 'Você descreve no final']] },
+      { chave: 'prazo', texto: 'Para quando você precisa?', rotulo: 'Prazo', opcoes: [
+        ['Sem pressa'], ['Nos próximos dias'], ['É urgente']] },
+    ],
+  },
+  envio: {
+    abertura: 'Olá! Vim pelo Instagram e quero enviar meu equipamento para conserto.',
+    final: 'Combine o envio com a gente',
+    detalhe: 'Marca, modelo e o que está acontecendo (opcional)',
+    botao: 'Combinar envio no WhatsApp',
+    cidade: true,
+    passos: [
+      { chave: 'equipamento', texto: 'O que você quer enviar?', rotulo: 'Equipamento', opcoes: [
+        ['Notebook'], ['Computador de mesa'], ['All-in-one', 'Monitor e computador em uma peça só']] },
+      { chave: 'problema', texto: 'Qual é o problema?', rotulo: 'Problema', opcoes: PROBLEMAS },
+    ],
+  },
+};
+/* ===== FIM DA PARTE EDITÁVEL ===== */
+
+const $ = id => document.getElementById(id);
+const quiz = $('quiz'), corpo = $('q-corpo');
+const respostas = { comprar: {}, orcamento: {}, envio: {} };
+let nome = '', atual, indice = 0;
+
+function el(tag, props = {}, ...filhos) {
+  const e = Object.assign(document.createElement(tag), props);
+  e.append(...filhos);
+  return e;
+}
+const visiveis = () => FLUXOS[atual].passos.filter(p => !p.quando || p.quando(respostas[atual]));
+
+function mensagem() {
+  const f = FLUXOS[atual], r = respostas[atual];
+  const linhas = visiveis().filter(p => r[p.chave]).map(p => `${p.rotulo}: ${r[p.chave]}`);
+  if (r.cidade?.trim()) linhas.push(`Cidade: ${r.cidade.trim()}`);
+  if (r.detalhe?.trim()) linhas.push(`Detalhes: ${r.detalhe.trim()}`);
+  if (nome.trim()) linhas.push(`Meu nome: ${nome.trim()}`);
+  return `${f.abertura}\n\n${linhas.join('\n')}`;
+}
+
+function mostrar(focar = true) {
+  const passos = visiveis(), passo = passos[indice], r = respostas[atual];
+  $('q-voltar').hidden = indice === 0;
+  // No orçamento o total muda conforme as respostas, então só mostra o número da pergunta.
+  const fixo = FLUXOS[atual].passos.every(p => !p.quando);
+  const total = fixo ? passos.length : Math.max(passos.length, 4);
+  $('q-passo').textContent = passo ? `Pergunta ${indice + 1}${fixo ? ` de ${total}` : ''}` : 'Último passo';
+  $('q-barra').style.transform = `scaleX(${passo ? (indice + 1) / (total + 1) : 1})`;
+  const titulo = el('h1', { id: 'q-titulo', tabIndex: -1, textContent: passo ? passo.texto : FLUXOS[atual].final });
+  corpo.replaceChildren(titulo, ...(passo ? [opcoes(passo, r)] : fim(r)));
+  corpo.scrollTop = 0;
+  if (focar) titulo.focus({ preventScroll: true });
+}
+
+function opcoes(passo, r) {
+  const lista = typeof passo.opcoes === 'function' ? passo.opcoes(r) : passo.opcoes;
+  return el('ul', { className: 'opcoes' }, ...lista.map(([valor, dica]) => {
+    const b = el('button', { type: 'button', className: 'opcao' }, el('strong', { textContent: valor }));
+    if (dica) b.append(el('span', { textContent: dica }));
+    b.setAttribute('aria-pressed', r[passo.chave] === valor);
+    b.onclick = () => {
+      if (r[passo.chave] !== valor) {
+        // As perguntas seguintes podem depender desta: limpa o que veio depois.
+        const todos = FLUXOS[atual].passos;
+        todos.slice(todos.indexOf(passo) + 1).forEach(p => delete r[p.chave]);
+        r[passo.chave] = valor;
+      }
+      indice++;
+      mostrar();
+    };
+    return el('li', {}, b);
+  }));
+}
+
+function fim(r) {
+  const f = FLUXOS[atual];
+  const texto = el('p');
+  const enviar = el('a', { className: 'botao', textContent: f.botao });
+  const atualizar = () => {
+    texto.textContent = mensagem();
+    enviar.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensagem())}`;
+  };
+  const campo = (rotulo, tag, props, valor, guardar) => {
+    const c = el(tag, { ...props, value: valor || '' });
+    c.oninput = () => { guardar(c.value); atualizar(); };
+    return el('label', { className: 'campo' }, rotulo, c);
+  };
+  atualizar();
+  return [
+    campo('Seu nome', 'input', { autocomplete: 'given-name', maxLength: 60 }, nome, v => nome = v),
+    ...(f.cidade ? [campo('Sua cidade e estado', 'input', { autocomplete: 'address-level2', maxLength: 80 }, r.cidade, v => r.cidade = v)] : []),
+    campo(f.detalhe, 'textarea', { rows: 2, maxLength: 500 }, r.detalhe, v => r.detalhe = v),
+    enviar,
+    el('div', { className: 'previa' }, el('h2', { textContent: 'Mensagem que vamos receber' }), texto),
+  ];
+}
+
+const voltar = () => { indice--; mostrar(); };
+
+// Onda no ponto do toque
+document.querySelectorAll('.link').forEach(a => a.addEventListener('pointerdown', e => {
+  const caixa = a.getBoundingClientRect(), lado = caixa.width * 2;
+  const onda = el('span', { className: 'onda' });
+  onda.style.cssText = `width:${lado}px;height:${lado}px;left:${e.clientX - caixa.left - lado / 2}px;top:${e.clientY - caixa.top - lado / 2}px`;
+  onda.onanimationend = () => onda.remove();
+  a.append(onda);
+}));
+
+document.querySelectorAll('[data-fluxo]').forEach(a => a.addEventListener('click', e => {
+  // Sem suporte a <dialog>, o link abre o WhatsApp direto.
+  if (!quiz.showModal || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  atual = a.dataset.fluxo;
+  indice = 0;
+  mostrar(false);
+  quiz.showModal();
+  $('q-titulo').focus({ preventScroll: true });
+  if (!history.state?.quiz) history.pushState({ quiz: true }, '');
+}));
+
+$('q-voltar').onclick = voltar;
+$('q-fechar').onclick = () => quiz.close();
+// O evento "close" chega com atraso: se o quiz já foi reaberto, não mexe no histórico.
+let limpando = false;
+quiz.addEventListener('close', () => {
+  if (!quiz.open && history.state?.quiz) { limpando = true; history.back(); }
+});
+
+// Botão voltar do celular: volta uma pergunta; na primeira, fecha.
+addEventListener('popstate', () => {
+  if (limpando) {
+    limpando = false;
+    if (quiz.open) history.pushState({ quiz: true }, '');
+    return;
+  }
+  if (!quiz.open) return;
+  if (indice > 0) { history.pushState({ quiz: true }, ''); voltar(); }
+  else quiz.close();
+});
+if (history.state?.quiz) history.replaceState(null, '');
+</script>
+</body>
+</html>
